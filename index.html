@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Flip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <main class="app">
+    <section class="left-panel">
+      <header class="site-header">
+        <div class="logo">
+          <span class="logo-icon">♟</span>
+          <span class="logo-text">Chess<span class="logo-accent">Flip</span></span>
+        </div>
+      </header>
+
+      <div class="controls glass-card">
+        <label class="field">
+          <span class="field-label">Mode</span>
+          <select id="mode">
+            <option value="human">2 Players — same device</option>
+            <option value="bot">Play vs Bot</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Your color</span>
+          <select id="humanColor">
+            <option value="w">White</option>
+            <option value="b">Black</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Bot strength</span>
+          <select id="depth">
+            <option value="1">Depth 1 — Easy</option>
+            <option value="2">Depth 2</option>
+            <option value="3" selected>Depth 3 — Recommended</option>
+            <option value="4">Depth 4 — Hard</option>
+          </select>
+        </label>
+
+        <div class="button-row">
+          <button id="newGame" type="button" class="btn btn-primary">New game</button>
+          <button id="undo" type="button" class="btn btn-ghost">Undo</button>
+        </div>
+      </div>
+
+      <div class="board-wrap glass-card">
+        <div id="board" class="board" aria-label="Chess board"></div>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="glass-card status-card">
+        <p class="label-tiny">Game status</p>
+        <p id="status" class="status-text">Loading…</p>
+      </div>
+
+      <div class="glass-card moves-card">
+        <p class="label-tiny">Move history</p>
+        <div id="moves" class="moves"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="promotionModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-box glass-card">
+      <p class="label-tiny">Pawn promotion</p>
+      <h2 class="modal-title">Choose a piece</h2>
+      <div class="promotion-buttons">
+        <button class="promotion-btn" data-piece="q" type="button">
+          <span class="promo-glyph">♛</span>
+          <span>Queen</span>
+        </button>
+        <button class="promotion-btn" data-piece="r" type="button">
+          <span class="promo-glyph">♜</span>
+          <span>Rook</span>
+        </button>
+        <button class="promotion-btn" data-piece="b" type="button">
+          <span class="promo-glyph">♝</span>
+          <span>Bishop</span>
+        </button>
+        <button class="promotion-btn" data-piece="n" type="button">
+          <span class="promo-glyph">♞</span>
+          <span>Knight</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
